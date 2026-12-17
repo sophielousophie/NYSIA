@@ -3,3 +3,26 @@
 @theme {
   --font-sans: ui-sans-serif, system-ui, sans-serif;
 }
+
+@layer base {
+  body { @apply bg-slate-50 font-sans text-slate-900; }
+  h1 { @apply text-2xl font-semibold; }
+  h2 { @apply mb-4 text-xl font-semibold; }
+  h3 { @apply font-semibold; }
+  label { @apply grid gap-1 text-sm font-medium; }
+  input { @apply w-full min-w-0 rounded border border-slate-300 bg-white px-3 py-2 text-base; }
+  input[type='file'] { @apply text-sm; }
+  button { @apply w-fit cursor-pointer rounded border border-slate-900 bg-slate-900 px-4 py-2 text-sm text-white; }
+  button:disabled { @apply cursor-wait opacity-50; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-blue-600; }
+}
+
+@layer components {
+  .panel { @apply rounded border border-slate-200 bg-white p-5; }
+  .panel > h1 { @apply mb-5; }
+  .form-fields { @apply grid min-w-0 gap-4; }
+  .secondary { @apply border-slate-300 bg-white text-slate-800; }
+  .muted { @apply text-sm text-slate-500; }
+  .error { @apply mb-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-800; }
+  .success { @apply mb-4 rounded border border-green-200 bg-green-50 p-3 text-sm text-green-800; }
+}
