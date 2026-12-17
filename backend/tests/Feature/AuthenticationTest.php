@@ -125,17 +125,19 @@ class AuthenticationTest extends TestCase
         $this->assertDatabaseHas('users', ['id' => $user->id, 'name' => 'Nouveau nom', 'email' => $user->email]);
     }
 
-    public function test_verification_is_single_use(): void
+    public function test_verification_is_single_use_and_unlocks_documents(): void
     {
         Notification::fake();
         $user = User::factory()->unverified()->create();
         $token = $user->createToken('api')->plainTextToken;
         $this->bearer($token)->getJson('/api/v1/me')->assertOk();
+        $this->bearer($token)->getJson('/api/v1/documents')->assertForbidden()->assertJsonPath('code', 'email_not_verified');
         $this->bearer($token)->postJson('/api/v1/auth/email/resend')->assertAccepted();
         $verification = Notification::sent($user, VerifyAccountEmail::class)->first()->token;
         $payload = ['email' => $user->email, 'token' => $verification];
         $this->postJson('/api/v1/auth/email/verify', $payload)->assertNoContent();
         $this->postJson('/api/v1/auth/email/verify', $payload)->assertUnprocessable();
+        $this->bearer($token)->getJson('/api/v1/documents')->assertOk();
         $this->assertNotNull($user->refresh()->email_verified_at);
         $this->assertNull($user->email_verification_token);
     }

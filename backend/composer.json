@@ -45,7 +45,7 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "@php artisan serve --host=localhost --port=8000"
+            "@php artisan api:serve --host=localhost --port=8000"
         ],
         "test": [
             "@php artisan config:clear --ansi @no_additional_args",

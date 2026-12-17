@@ -9,7 +9,7 @@ class ApiErrorTest extends TestCase
 {
     public function test_private_routes_return_401_json_even_without_an_accept_header(): void
     {
-        $this->get('/api/v1/me')->assertUnauthorized()
+        $this->get('/api/v1/documents')->assertUnauthorized()
             ->assertJsonPath('code', 'unauthenticated');
     }
 
