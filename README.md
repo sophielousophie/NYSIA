@@ -21,8 +21,28 @@ ProjetWEB/
 
 Le frontend utilise React 19 et Tailwind CSS 4. Le backend utilise Laravel 13.
 Les deux applications ont leurs propres dépendances et leur propre `.env`.
-Ce socle contient une page React et un endpoint public `GET /api/v1/health`.
-L'authentification, les documents et le RAG seront ajoutés ensuite.
+React propose une interface minimale : inscription, connexion, vérification email,
+page « Bonjour », dépôt et téléchargement des documents. Le backend expose
+l'authentification Bearer, la vérification email, le profil, la récupération de
+mot de passe et les documents privés (CRUD, upload et téléchargement).
+L'extraction et le RAG restent à développer.
+
+## Premières fonctionnalités à développer
+
+Les documents suivants distinguent les fonctionnalités implémentées et le travail
+restant, avec les dépendances et critères de fin.
+
+- [Backend : comptes, documents et premier RAG](backend/FEATURES.md).
+- [Frontend : écrans et intégration React](frontend/FEATURES.md).
+- [Contrat API partagé : routes, JSON et erreurs](API_CONTRACT.md).
+
+Le parcours minimal React est branché aux API comptes/documents. Le token reste
+en mémoire : recharger la page demande une nouvelle connexion.
+Les liens d'email sont lisibles dans `backend/storage/logs/laravel.log` en local
+(`MAIL_MAILER=log`). Les documents restent `pending` tant que B05 n'est pas développé.
+
+`composer run dev` lance `api:serve` avec les limites d'upload de 10 Mio par fichier
+et 12 Mio par requête. Configurer les mêmes limites sur Apache/PHP au déploiement.
 
 ## Prérequis
 
@@ -102,6 +122,12 @@ Dans le backend :
 
 - MariaDB écoute seulement sur `127.0.0.1:3307` ; le conteneur utilise `3306`.
 
+## Vérifications
+
+Depuis `backend/` :
+
+```bash
+php artisan test
 ```
 
 Les tests utilisent SQLite en mémoire, indépendamment de MariaDB locale.
