@@ -5,7 +5,7 @@ le CRUD documentaire privé. Les 39 tests passent ; les migrations ont été
 appliquées à MariaDB locale. B05 (extraction/indexation) et B06 (RAG) restent à faire.
 Les fichiers déposés sont `pending` et restent consultables/téléchargeables.
 
-Références : [contrat API](../API_CONTRACT.md), [travail frontend](../frontend/FEATURES.md).
+Références : [contrat API](API_CONTRACT.md), [travail frontend](FRONTEND_FEATURES.md).
 Les choix du contrat sont des propositions de départ pour l'équipe.
 
 ## Ordre de réalisation

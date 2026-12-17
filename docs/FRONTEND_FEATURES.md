@@ -9,7 +9,7 @@ Les listes ci-dessous restent la cible complète : modification du profil,
 récupération du mot de passe, modification/suppression documentaire et chat ne
 sont pas encore exposés dans ce premier frontend. Le backend B01 à B04 est disponible.
 
-Références : [contrat API](../API_CONTRACT.md), [travail backend](../backend/FEATURES.md).
+Références : [contrat API](API_CONTRACT.md), [travail backend](BACKEND_FEATURES.md).
 
 ## Ordre de réalisation
 
