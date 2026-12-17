@@ -4,6 +4,10 @@ use App\Models\User;
 
 return [
 
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
+    'token_expire' => (int) env('AUTH_TOKEN_EXPIRE', 480),
+    'verification_expire' => (int) env('AUTH_VERIFICATION_EXPIRE', 60),
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Defaults
