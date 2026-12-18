@@ -1,2 +1,1 @@
-SHOW GRANTS FOR 'assistant_user'@'localhost'
-exit;
+SHOW GRANTS FOR 'assistant_user'@'localhost';

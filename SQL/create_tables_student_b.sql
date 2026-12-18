@@ -1,8 +1,7 @@
 USE assistant_pme;
 
-
 -- CREER LES TABLES
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 
     email VARCHAR(255) NOT NULL UNIQUE,
@@ -20,7 +19,7 @@ CREATE TABLE users (
         ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
-CREATE TABLE documents (
+CREATE TABLE IF NOT EXISTSdocuments (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id BIGINT UNSIGNED NOT NULL,
 
@@ -39,7 +38,7 @@ CREATE TABLE documents (
         ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
-CREATE TABLE document_chunks (
+CREATE TABLE IF NOT EXISTSdocument_chunks (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 
     document_id BIGINT UNSIGNED NOT NULL,
@@ -59,5 +58,3 @@ CREATE TABLE document_chunks (
     CONSTRAINT uq_document_chunk
         UNIQUE (document_id, chunk_index)
 ) ENGINE=InnoDB;
-
-exit;
