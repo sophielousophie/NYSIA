@@ -33,7 +33,7 @@ class AuthenticationTest extends TestCase
         ])->assertCreated()->assertJsonPath('data.email', 'camille@example.test')
             ->assertJsonPath('data.email_verified_at', null)->assertJsonPath('data.is_active', true);
 
-        $this->assertSame(['id', 'name', 'email', 'email_verified_at', 'is_active'], array_keys($response->json('data')));
+        $this->assertSame(['id', 'name', 'email', 'email_verified_at', 'is_active', 'role'], array_keys($response->json('data')));
         $user = User::where('email', 'camille@example.test')->firstOrFail();
         $this->assertTrue(Hash::check('very-secret-password', $user->password));
         Notification::assertSentTo($user, VerifyAccountEmail::class, function (VerifyAccountEmail $notification) use ($user): bool {

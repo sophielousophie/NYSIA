@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -15,6 +16,8 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Gate::define('access-admin', fn (User $user): bool => $user->isAdmin() && $user->is_active && $user->email_verified_at !== null);
+
         ResetPassword::createUrlUsing(function (User $user, string $token): string {
             return rtrim(config('auth.frontend_url'), '/').'/reinitialiser-mot-de-passe?'.http_build_query([
                 'email' => $user->email,

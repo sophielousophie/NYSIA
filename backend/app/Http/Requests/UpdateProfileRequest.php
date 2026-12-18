@@ -11,6 +11,7 @@ class UpdateProfileRequest extends ApiRequest
             'name' => ['required', 'string', 'max:100'],
             'email' => ['prohibited'],
             'is_active' => ['prohibited'],
+            'role' => ['prohibited'],
             'email_verified_at' => ['prohibited'],
         ];
     }

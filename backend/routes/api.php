@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\StatisticsController;
+use App\Http\Controllers\Api\V1\Admin\UserController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\DocumentController;
 use App\Http\Controllers\Api\V1\ProfileController;
@@ -24,6 +26,13 @@ Route::middleware(['auth:sanctum', 'account.active'])->group(function (): void {
     Route::get('/me', [ProfileController::class, 'show'])->name('profile.show');
     Route::patch('/me', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/me/password', [ProfileController::class, 'password'])->middleware('throttle:password-change')->name('profile.password');
+
+    Route::prefix('admin')->name('admin.')->middleware(['account.verified', 'can:access-admin'])->group(function (): void {
+        Route::get('/stats', StatisticsController::class)->name('stats');
+        Route::apiResource('users', UserController::class)->only(['index', 'show', 'update', 'destroy']);
+        Route::get('/documents/{document}/download', [App\Http\Controllers\Api\V1\Admin\DocumentController::class, 'download'])->name('documents.download');
+        Route::apiResource('documents', App\Http\Controllers\Api\V1\Admin\DocumentController::class)->only(['index', 'show', 'destroy']);
+    });
 
     Route::middleware('account.verified')->group(function (): void {
         Route::get('/documents/{document}/download', [DocumentController::class, 'download'])->name('documents.download');

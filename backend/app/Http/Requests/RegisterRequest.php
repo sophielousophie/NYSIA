@@ -14,6 +14,7 @@ class RegisterRequest extends ApiRequest
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')],
             'password' => $this->passwordRules(),
             'is_active' => ['prohibited'],
+            'role' => ['prohibited'],
             'email_verified_at' => ['prohibited'],
         ];
     }

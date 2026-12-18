@@ -16,6 +16,7 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'email_verified_at' => $this->email_verified_at?->toIso8601String(),
             'is_active' => $this->is_active,
+            'role' => $this->role,
         ];
     }
 }
