@@ -1,5 +1,7 @@
 # Premières fonctionnalités frontend
 
+Pour le périmètre complet du sujet, consulter la [checklist hors RAG](FEATURES_HORS_RAG.md).
+
 Statut au 17 décembre 2026 : un parcours minimal est implémenté et testé dans le
 navigateur : inscription, connexion, page « Bonjour », vérification email, liste
 paginée, dépôt et téléchargement des documents, déconnexion. Le fichier téléchargé
@@ -128,3 +130,11 @@ Exécuter `npm run lint` et `npm run build` depuis `frontend/`.
 
 Les écrans d'achat, de facture, d'administration et de statistiques viendront
 ensuite. Ils restent obligatoires ; leurs contrats seront détaillés avec les lots backend.
+
+## Administration minimale — implémentée le 18 décembre 2026
+
+Le bouton **Administration** apparaît après connexion d'un compte actif et
+vérifié ayant le rôle `admin`. L'écran conserve le style simple des autres pages :
+compteurs de base, listes paginées, détails, désactivation/réactivation de compte,
+suppression avec confirmation, téléchargement et suppression des documents globaux.
+Les comptes administrateurs sont protégés. Les coûts IA ne sont pas encore affichés.

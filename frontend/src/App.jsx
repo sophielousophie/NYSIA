@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import AuthForm from './AuthForm.jsx'
+import Admin from './Admin.jsx'
 import Documents from './Documents.jsx'
 import VerifyEmail from './VerifyEmail.jsx'
 import { api } from './api.js'
@@ -12,6 +13,7 @@ function verificationFromUrl() {
 
 function App() {
   const [session, setSession] = useState(null)
+  const [screen, setScreen] = useState('documents')
   const [verification, setVerification] = useState(verificationFromUrl)
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
@@ -24,6 +26,7 @@ function App() {
   const onSessionError = useCallback((error) => {
     if (error.status === 401 || error.code === 'account_disabled') {
       setSession(null)
+      setScreen('documents')
       setError(error.message)
     }
   }, [])
@@ -69,6 +72,7 @@ function App() {
       setError(`Session fermée sur cette page. ${error.message}`)
     } finally {
       setSession(null)
+      setScreen('documents')
       setBusy(false)
     }
   }
@@ -87,6 +91,7 @@ function App() {
       {verification ? <VerifyEmail {...verification} onClose={closeVerification} />
         : !session ? <AuthForm onLogin={(next) => {
           setSession(next)
+          setScreen('documents')
           setError('')
           setNotice('')
         }} /> : <>
@@ -97,6 +102,10 @@ function App() {
             </div>
             <button className="secondary" disabled={busy} onClick={logout}>Me déconnecter</button>
           </header>
+          {session.user.role === 'admin' && session.user.email_verified_at && <nav aria-label="Espace utilisateur" className="mb-5 flex flex-wrap gap-3">
+            <button className={screen === 'documents' ? '' : 'secondary'} aria-pressed={screen === 'documents'} onClick={() => setScreen('documents')}>Mes documents</button>
+            <button className={screen === 'admin' ? '' : 'secondary'} aria-pressed={screen === 'admin'} onClick={() => setScreen('admin')}>Administration</button>
+          </nav>}
           {!session.user.email_verified_at ? <section className="panel" aria-labelledby="email-title">
             <h2 id="email-title">Vérifie ton adresse email</h2>
             <p className="mb-4">Ouvre le lien reçu lors de l’inscription, puis actualise ton profil pour accéder aux documents.</p>
@@ -104,7 +113,9 @@ function App() {
               <button disabled={busy} onClick={refreshProfile}>J’ai vérifié mon email</button>
               <button className="secondary" disabled={busy} onClick={resendVerification}>Renvoyer le lien</button>
             </div>
-          </section> : <Documents token={session.token} onSessionError={onSessionError} />}
+          </section> : screen === 'admin' && session.user.role === 'admin'
+            ? <Admin token={session.token} onSessionError={onSessionError} />
+            : <Documents token={session.token} onSessionError={onSessionError} />}
         </>}
     </main>
   )

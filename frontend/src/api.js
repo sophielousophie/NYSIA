@@ -36,8 +36,8 @@ export async function api(path, { token, body, download = false, ...options } = 
   return response.json()
 }
 
-export async function downloadDocument(document, token) {
-  const response = await api(`/documents/${document.id}/download`, { token, download: true })
+export async function downloadDocument(document, token, prefix = '/documents') {
+  const response = await api(`${prefix}/${document.id}/download`, { token, download: true })
   const blob = await response.blob()
   let filename = document.original_name
   const disposition = response.headers.get('Content-Disposition') || ''

@@ -1,7 +1,9 @@
 # Premières fonctionnalités backend
 
+Pour le périmètre complet du sujet, consulter la [checklist hors RAG](FEATURES_HORS_RAG.md).
+
 Statut au 17 décembre 2026 : B01 à B04 sont implémentés pour les comptes et
-le CRUD documentaire privé. Les 39 tests passent ; les migrations ont été
+le CRUD documentaire privé. Les 51 tests passent ; les migrations ont été
 appliquées à MariaDB locale. B05 (extraction/indexation) et B06 (RAG) restent à faire.
 Les fichiers déposés sont `pending` et restent consultables/téléchargeables.
 
@@ -136,3 +138,13 @@ paiement simulé, factures PDF et XML, historique des achats, statistiques,
 script SQL, installation, guide utilisateur et corpus d'au moins 20 documents.
 Ce sont des obligations restantes du sujet. Le format XML attendu est à préciser
 avec l'enseignant avant de développer la facturation.
+
+## Administration de base — implémentée le 18 décembre 2026
+
+Rôle `admin`, promotion contrôlée par commande, gestion des utilisateurs
+(consultation, désactivation/réactivation, suppression), consultation et suppression
+globale des documents, téléchargement administratif et statistiques de base.
+Les routes personnelles gardent leurs contrôles de propriétaire.
+Voir le [contrat des routes administratives](API_CONTRACT.md) et les
+[instructions de promotion](INSTALLATION.md).
+Les coûts IA et statistiques d'achat restent à développer avec leurs modules.

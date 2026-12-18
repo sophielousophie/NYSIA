@@ -36,6 +36,7 @@ ProjetWEB/
 Les documents suivants distinguent les fonctionnalités implémentées et le travail
 restant, avec les dépendances et critères de fin.
 
+- [Checklist complète frontend et backend hors RAG](docs/FEATURES_HORS_RAG.md).
 - [Installation, configuration et démarrage local](docs/INSTALLATION.md).
 - [Backend : comptes, documents et premier RAG](docs/BACKEND_FEATURES.md).
 - [Frontend : écrans et intégration React](docs/FRONTEND_FEATURES.md).

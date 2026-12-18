@@ -20,7 +20,7 @@ de récupération restent à construire.
 - Objet retourné dans `data`, liste paginée dans `data` avec `meta` et `links`.
 - Exceptions : health garde son format existant, erreurs et réponses 204 sans enveloppe.
 - Aucune route ne retourne mot de passe, hash de token, vecteur ou chemin de stockage.
-- La date de vérification email et `is_active` sont gérés par le serveur,
+- La date de vérification email, `is_active` et `role` sont gérés par le serveur,
   jamais modifiables depuis une mise à jour de profil.
 - Toutes les routes privées sauf celles du compte exigent un email vérifié.
 - CORS autorise `FRONTEND_URL`. Le premier lot utilise un Bearer explicite,
@@ -56,7 +56,8 @@ Utilisateur (inscription et `/me` : `{ "data": <utilisateur> }`) :
   "name": "Camille",
   "email": "camille@example.test",
   "email_verified_at": null,
-  "is_active": true
+  "is_active": true,
+  "role": "user"
 }
 ```
 
@@ -73,7 +74,8 @@ Connexion :
       "name": "Camille",
       "email": "camille@example.test",
       "email_verified_at": null,
-      "is_active": true
+      "is_active": true,
+      "role": "user"
     }
   }
 }
@@ -155,6 +157,64 @@ puis ID décroissant. Format commun aux listes :
   "links": { "first": "<url>", "last": "<url>", "prev": null, "next": null }
 }
 ```
+
+## Administration — implémentée le 18 décembre 2026
+
+Toutes ces routes exigent un Bearer valide, un compte actif, un email vérifié
+et `role=admin`. Les comptes ordinaires reçoivent 403 `forbidden`.
+`role` vaut `user` par défaut, est retourné par `/me` et la connexion, et ne peut
+être défini ni à l'inscription ni dans le profil.
+
+| Méthode | Route relative | Corps / résultat |
+| --- | --- | --- |
+| GET | `/admin/stats` | 200, compteurs globaux dans `data` |
+| GET | `/admin/users?page=1` | 200, comptes paginés (20 par page, ID décroissant) |
+| GET | `/admin/users/{id}` | 200, détail du compte |
+| PATCH | `/admin/users/{id}` | `is_active` booléen uniquement ; 200, compte actualisé |
+| DELETE | `/admin/users/{id}` | 204, compte et documents supprimés |
+| GET | `/admin/documents?page=1` | 200, documents globaux paginés (20 par page, ID décroissant) |
+| GET | `/admin/documents/{id}` | 200, détail du document |
+| GET | `/admin/documents/{id}/download` | 200, pièce jointe protégée |
+| DELETE | `/admin/documents/{id}` | 204, fichier et métadonnées supprimés |
+
+Un compte administratif reprend les champs de l'utilisateur et ajoute
+`created_at` et `documents_count`. Un document administratif reprend les champs
+du document et ajoute `owner: {id, name, email}`. Aucun chemin privé ou hash n'est exposé.
+
+Les statistiques comprennent `users_total`, `users_active`, `users_inactive`,
+`users_verified`, `administrators_total`, `documents_total` et `storage_bytes`.
+Le total des comptes inclut les administrateurs. Les statistiques IA, achats et
+coûts seront ajoutées lors du développement de ces modules.
+
+Une désactivation révoque tous les tokens, sessions et liens de récupération
+existants. La réactivation est possible, mais nécessite une nouvelle connexion ;
+les anciens tokens ne sont pas restaurés. Les administrateurs, y compris le
+compte connecté, ne peuvent pas être désactivés ou supprimés par cette API (403).
+Il n'existe pas d'endpoint public de promotion ou de modification de rôle.
+
+La suppression d'un compte retire ses fichiers, documents, tokens, sessions et
+liens de récupération. Les fichiers sont placés en quarantaine pendant la
+transaction et restaurés si celle-ci échoue. Le journal d'audit conserve les
+identifiants de l'acteur et de la cible via `user_id` et `target_user_id` ; les
+anciens événements dont l'acteur est supprimé conservent leurs données avec un
+`user_id` nul. La purge des données RAG et le traitement des futures factures
+seront à intégrer à la création de ces modules.
+
+Les routes personnelles `/documents` restent strictement limitées au propriétaire,
+même pour un administrateur. Les accès globaux passent par `/admin/documents`.
+React affiche les confirmations avant suppression de compte/document et avant
+changement d'état d'un compte.
+
+Pour créer un administrateur, inscrire puis vérifier un compte existant et,
+depuis `backend/`, exécuter sur le serveur :
+
+```bash
+php artisan admin:promote adresse@example.test
+```
+
+La commande refuse les comptes absents, inactifs ou non vérifiés. Elle ne modifie
+pas le mot de passe, révoque les tokens lors de la promotion et journalise l'action.
+Se reconnecter ensuite pour afficher le bouton **Administration** dans React.
 
 ## Première conversation RAG (après les comptes et documents)
 
